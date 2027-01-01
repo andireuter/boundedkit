@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/andireuter/boundedkit/compare/1.0.1...1.0.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **bun:** align npm metadata and default to anonymous installs in docs and skills ([#6](https://github.com/andireuter/boundedkit/issues/6)) ([e45f4d6](https://github.com/andireuter/boundedkit/commit/e45f4d60b10ebd31ac4ab5b91c56a2f38327ea3f))
+
 ## [1.0.1](https://github.com/andireuter/boundedkit/compare/1.0.0...1.0.1) (2027-01-01)
 
 
