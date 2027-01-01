@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/andireuter/boundedkit/compare/1.0.0...1.0.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **bun:** support anonymous installs from npm alongside GitHub Packages ([#4](https://github.com/andireuter/boundedkit/issues/4)) ([222b1bc](https://github.com/andireuter/boundedkit/commit/222b1bc0bf6cdaaac253d456d227281c8c293348))
+
 ## 1.0.0 (2027-01-01)
 
 
