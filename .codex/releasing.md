@@ -19,14 +19,15 @@ the lockfile if dependencies changed.
 
 Merging a release PR authorizes automation to create the tag and GitHub
 release after verification. When Release Please creates a release, the
-same workflow builds the released commit and publishes the Bun archive to
-GitHub Packages. Keep package write access in the publishing job and
-supply the built-in token to npm only in the publish step.
+same workflow builds a single archive from the released commit. Keep
+public access in the Bun manifest and select each registry explicitly
+in its publish job. Only the GitHub Packages job gets package write
+access. Only the npmjs.com job gets an OIDC token, through the `npm`
+environment restricted to main. Keep credentials out of builds.
 
-Request public access in both the Bun manifest and npm publish command.
-The separate read-only visibility job must confirm GitHub reports the
-package as public. If GitHub makes the first upload private, follow the
-release guide to change visibility once and retry only the failed check.
+Check GitHub Packages visibility and verify the npm integrity value
+and anonymous Bun installation. Retry a failed job independently so a
+successful registry upload is never repeated.
 
 A manual run on main also performs live release actions. Get explicit
 authorization before pushing changes, merging a release PR, starting live

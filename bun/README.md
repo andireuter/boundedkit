@@ -4,6 +4,18 @@ Lightweight Domain-Driven Design building blocks for TypeScript with Bun.
 The ES2022 package has one ESM entry point, bundled declarations and zero
 production dependencies.
 
+## Install from npm
+
+The public [npm package](https://www.npmjs.com/package/@andireuter/boundedkit)
+requires no authentication. Run this in your Bun project.
+
+```sh
+bun add @andireuter/boundedkit
+```
+
+If `.npmrc` maps `@andireuter` to GitHub Packages, remove that mapping
+to use the default npm registry.
+
 ## Install from GitHub Packages
 
 GitHub's [npm registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages)

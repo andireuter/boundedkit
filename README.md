@@ -16,7 +16,7 @@ and [feature matrix](.codex/parity.md).
 
 ## Installation
 
-The examples assume your project directory and the `boundedkit` checkout
+The local examples assume your project directory and the `boundedkit` checkout
 share a parent directory. Adjust the relative paths for other layouts.
 
 ### Swift 6
@@ -49,9 +49,18 @@ let package = Package(
 
 ### TypeScript with Bun
 
-Once a release is published, follow the [GitHub Packages installation
-instructions](bun/README.md#install-from-github-packages) to install
-`@andireuter/boundedkit` with Bun.
+Install from [npm](https://www.npmjs.com/package/@andireuter/boundedkit)
+without signing in.
+
+```sh
+bun add @andireuter/boundedkit
+```
+
+If you previously mapped `@andireuter` to GitHub Packages in `.npmrc`,
+remove that mapping to use npm. [GitHub Packages](bun/README.md#install-from-github-packages)
+remains available with authentication.
+
+#### Install from a local checkout
 
 From your Bun project directory, build the local package with Bun 1.5.0
 and install the archive. For a new example, start in an empty directory

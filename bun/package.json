@@ -10,7 +10,6 @@
     "directory": "bun"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
   "packageManager": "bun@1.5.0",
