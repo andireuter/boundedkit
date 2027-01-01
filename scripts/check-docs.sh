@@ -2,7 +2,8 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-swift package dump-symbol-graph
+# DocC needs extension symbols to resolve BoundedKit's factories on Swift.Result.
+swift package dump-symbol-graph --emit-extension-block-symbols
 graph=$(find .build -name BoundedKit.symbols.json -type f -print -quit)
 test -s "$graph"
 xcrun docc convert swift/Sources/BoundedKit/BoundedKit.docc \
