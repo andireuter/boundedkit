@@ -19,10 +19,9 @@ commit title. A change to either language can release both packages.
 | `chore: tidy build scripts` | No release on its own |
 
 The [configuration](../release-please-config.json) treats the repository
-root as one package. The [manifest](../.release-please-manifest.json)
-starts empty because there is no previous release. The first releasable
-commit, for example `feat: introduce BoundedKit for Swift and Bun`, targets
-`1.0.0`. Release Please maintains the manifest from then on.
+root as one package. Release Please maintains the
+[manifest](../.release-please-manifest.json) and the version in
+`bun/package.json` together.
 
 ## Reviewing and releasing
 
@@ -32,38 +31,54 @@ commit, for example `feat: introduce BoundedKit for Swift and Bun`, targets
    skips superseded runs when a newer commit has reached `main`.
 2. After verification, [Release Please](https://github.com/googleapis/release-please-action)
    opens or updates a release PR. Check the version, release notes, manifest
-   and Bun metadata. The first PR can leave the Bun version unchanged
-   because the local package already targets `1.0.0`.
+   and Bun metadata.
 3. If GitHub shows **Approve workflows to run** on the automated PR, a
    maintainer with write access can start the checks. Review the actual
    changes and merge the PR only when ready to release.
 4. The merge triggers verification on `main` again. Once it passes, the
    workflow creates the SwiftPM tag and GitHub release at the release
    merge commit. The workflow never approves or merges a PR.
-5. When Release Please reports a new release, the **Publish to GitHub
-   Packages** job checks out its exact commit. It verifies the package
-   name and registry, then checks that the tag, manifest and Bun version match.
-   Bun builds and packs the library. npm publishes the archive as
-   `@andireuter/boundedkit` to `https://npm.pkg.github.com` with
-   `--access public`.
-6. **Verify public package visibility** uses `packages: read` to check
-   [GitHub's package metadata](https://docs.github.com/en/rest/packages/packages#get-a-package-for-a-user).
-   The workflow succeeds only when GitHub reports `public` for the package.
+5. A read-only job checks out the released commit and verifies the name,
+   source repository, public access, tag, manifest and package version.
+   Bun builds and packs the library once. Two independent jobs publish
+   the same archive as `@andireuter/boundedkit` with `--access public`.
+6. The workflow checks GitHub Packages visibility and compares npm's
+   published integrity value with the archive. A fresh Bun project
+   installs the exact version from npm without credentials and imports it.
 
-## GitHub Packages
+## Publishing to both registries
 
-The publishing job runs only in `andireuter/boundedkit` when
+The archive build runs only in `andireuter/boundedkit` when
 [`release_created`](https://github.com/googleapis/release-please-action#outputs)
-is true. Opening or updating a release PR skips publication. Keeping both
+is true. Opening or updating a release PR skips publication. Keeping these
 jobs in one workflow avoids relying on a second run from a
 [token-created release](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
 
-Only the release job can write repository contents, issues and pull
-requests. Only the publishing job has `packages: write`. It passes the
-built-in `GITHUB_TOKEN` to npm as `NODE_AUTH_TOKEN` for the publish step.
-No npm access token or personal access token is required for publishing.
+### npmjs.com
 
-### First public release
+The npm job uses [trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+on a GitHub-hosted runner. Only this job has `id-token: write`. It uses
+the `npm` environment, restricted to the `main` branch in GitHub Settings.
+Keep the environment restriction in place so other branches cannot
+publish using the same workflow filename.
+
+The npm organization is `andireuter`. Configure the trusted publisher on
+the [package](https://www.npmjs.com/package/@andireuter/boundedkit) for
+GitHub Actions with repository `andireuter/boundedkit`, workflow filename
+`release-please.yml`, environment `npm` and direct publishing enabled.
+No npm secret is stored in GitHub. npm generates provenance automatically.
+
+The first version of a new package requires an authenticated maintainer
+publish before npm accepts a trusted publisher. A new trust configuration
+must complete a successful publish within two days. If it expires, the
+maintainer must recreate it before retrying the npm job.
+
+### GitHub Packages
+
+Only the GitHub Packages publishing job has `packages: write`. It passes
+the built-in `GITHUB_TOKEN` to npm as `NODE_AUTH_TOKEN` for this upload.
+A separate job uses `packages: read` to check
+[GitHub's package metadata](https://docs.github.com/en/rest/packages/packages#get-a-package-for-a-user).
 
 GitHub defaults new personal packages to private and manages
 [package visibility](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility#configuring-visibility-of-packages-for-your-personal-account)
@@ -78,7 +93,7 @@ the original workflow run to repeat the visibility check without
 uploading the archive again.
 
 Verify installation in a fresh project using the
-[Bun installation instructions](../bun/README.md#install-from-github-packages).
+[Bun installation instructions](../bun/README.md#install-from-npm).
 
 ## Repository setup and recovery
 
@@ -91,9 +106,12 @@ GitHub combines both capabilities in this [repository setting](https://docs.gith
   **Actions → Release Please → Run workflow** on `main`. This live run
   repeats verification and can create a release and publish the package.
   Keep the bot's release PR title, body and tracking labels intact.
-- **If publishing fails after release creation**, check whether that
-  version already exists in GitHub Packages. If it is missing, resolve
-  the failure and select **Re-run failed jobs** on the original run.
+- **If one registry upload fails**, check that registry for the version.
+  If missing, fix the failure and select **Re-run failed jobs** on the
+  original run. This preserves the successful upload to the other registry.
   A new workflow run skips publication for an existing release.
+- **If anonymous installation fails**, compare the npm version and
+  integrity value with the original archive. Retry the verification
+  job after registry propagation. Never overwrite a published version.
 - **If the visibility check cannot read the package**, verify that the
   workflow has read access to the package and retry just that job.

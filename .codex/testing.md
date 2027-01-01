@@ -38,9 +38,11 @@ permissions. See the [release guide](../docs/releases.md) for the live
 workflow and the built-in token's approval behavior.
 For publishing changes, simulate a release in a temporary copy. Check
 that mismatched metadata fails, then build the archive and append
-`--dry-run --offline` to the workflow's npm publish command. Inspect the
-registry, public access, package version and file list. Use a placeholder
-token. Simulate the visibility job locally with a stub for `gh api`.
+`--dry-run --offline` to both npm publish commands. Verify the intended
+registries, public access and identical archive integrity. Use a placeholder
+token only for GitHub Packages. Verify live npm releases with a clean
+home directory and no credentials. Simulate the GitHub visibility job
+locally with a stub for `gh api`.
 Only an explicit public response should pass. Check private, missing and
 unreadable responses and a transient failure followed by public.
 Only record locally observed results or completed CI runs.

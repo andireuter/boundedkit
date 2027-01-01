@@ -32,8 +32,8 @@ consumer passed strict NodeNext declaration checks and ran in Bun and Node.js
 The initial v1 verification ran in a fresh copy without local build artifacts.
 Skipping one case in either suite failed parity and reported the missing ID.
 All five workflows passed actionlint locally.
-Hosted CI and on-device testing beyond the host Mac remain unverified.
-Version 1.0.0 is the first planned release.
+Hosted CI passed for 1.0.0. On-device testing beyond the host Mac
+remains unverified.
 
 ## Milestone 03 decisions
 
@@ -101,5 +101,12 @@ The release checks rejected mismatched commits, tags, manifest versions,
 package names, versions and registries. The 1.0.0 dry run requested
 public access. Simulated GitHub responses confirmed the separate
 visibility job passes only for public packages, including after a
-transient error. Hosted execution, publication and live package
-visibility remain unverified.
+transient error. The hosted release workflow published 1.0.0 to
+GitHub Packages and confirmed public visibility. The SwiftPM consumer
+resolved the public tag to the release commit.
+
+The npm organization accepted the same 1.0.0 archive as the initial
+public npm release. The updated workflow uses separate publish jobs for
+a single Bun archive. Local dry runs matched the build's SHA-512 integrity
+on both registries and rejected mismatched version, name, repository,
+registry and access settings.
