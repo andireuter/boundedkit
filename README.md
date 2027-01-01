@@ -1,9 +1,8 @@
 # BoundedKit
 
-BoundedKit is a lightweight Domain-Driven Design toolkit for **Swift** and
-**TypeScript with Bun**. Both libraries implement the same [behavioral
-specifications](spec/README.md) independently and have zero production
-dependencies.
+BoundedKit is a Domain-Driven Design toolkit for Swift and TypeScript with Bun.
+Both libraries implement the same [behavioral specifications](spec/README.md)
+independently and have zero production dependencies.
 
 Model a bounded context in its own language. Give entities stable identities,
 put invariants on aggregate roots and compose application operations from
@@ -15,9 +14,6 @@ See the [API guide](docs/api.md), [implementation status](.codex/implementation.
 and [feature matrix](.codex/parity.md).
 
 ## Installation
-
-The local examples assume your project directory and the `boundedkit` checkout
-share a parent directory. Adjust the relative paths for other layouts.
 
 ### Swift 6
 
@@ -49,30 +45,17 @@ let package = Package(
 
 ### TypeScript with Bun
 
-Install from [npm](https://www.npmjs.com/package/@andireuter/boundedkit)
-without signing in.
+Run this in your Bun project or in a new directory named `bun-example`.
+Bun installs the public package from
+[npmjs.com](https://www.npmjs.com/package/@andireuter/boundedkit) by default.
+No account, token or checkout is required.
 
 ```sh
 bun add @andireuter/boundedkit
 ```
 
-If you previously mapped `@andireuter` to GitHub Packages in `.npmrc`,
-remove that mapping to use npm. [GitHub Packages](bun/README.md#install-from-github-packages)
-remains available with authentication.
-
-#### Install from a local checkout
-
-From your Bun project directory, build the local package with Bun 1.5.0
-and install the archive. For a new example, start in an empty directory
-named `bun-example` beside `boundedkit`.
-
-```sh
-(cd ../boundedkit/bun && bun install --frozen-lockfile && bun run build)
-archive=$(cd ../boundedkit/bun && bun pm pack --quiet)
-bun add "../boundedkit/bun/$archive"
-```
-
-Keep the archive available for subsequent installs.
+If Bun asks for GitHub credentials, check whether `.npmrc` maps
+`@andireuter` to GitHub Packages. Remove that scope mapping to use npmjs.com.
 
 The [package](bun/README.md) exports ES2022 modules and TypeScript
 declarations through one entry point. Node.js consumers can use ESM too.
@@ -114,7 +97,8 @@ print(original.capacity == updated.capacity) // false
 
 ### TypeScript
 
-Save this as `main.ts` in `bun-example` and run `bun main.ts` there.
+Save this as `main.ts` in the Bun project where you installed BoundedKit
+and run `bun main.ts` there.
 
 ```ts
 import { AggregateRoot, EntityId, ValueObject } from "@andireuter/boundedkit"
@@ -297,6 +281,17 @@ suites read the same YAML cases. The parity check compares each suite's
 completed case IDs with the contract and fails on omissions, duplicates
 or unexpected cases. The [matrix](.codex/parity.md) links each contract
 to its implementations and fixtures.
+
+### Test an unpublished Bun build
+
+To try local changes in a consumer project beside the `boundedkit` checkout,
+run these commands from that project. Keep the archive for subsequent installs.
+
+```sh
+(cd ../boundedkit/bun && bun install --frozen-lockfile && bun run build)
+archive=$(cd ../boundedkit/bun && bun pm pack --quiet)
+bun add "../boundedkit/bun/$archive"
+```
 
 ## Contributing
 

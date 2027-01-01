@@ -1,7 +1,9 @@
 # BoundedKit v1 API guide
 
 Start with the [installation and quick starts](../README.md). Swift clients
-use `import BoundedKit`. TypeScript clients import values and types from
+use `import BoundedKit`. In a Bun project, run `bun add @andireuter/boundedkit`
+to install from [npmjs.com](https://www.npmjs.com/package/@andireuter/boundedkit)
+without authentication. Import TypeScript values and types from
 `@andireuter/boundedkit`. Each row links to the shared behavior and its
 required cases.
 

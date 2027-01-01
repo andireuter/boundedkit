@@ -7,12 +7,15 @@ description: Integrate @andireuter/boundedkit into a strict TypeScript project w
 
 Use the shared `boundedkit` skill for modeling decisions. Inspect
 `package.json`, TypeScript settings and existing domain boundaries.
+Respect the project's existing version. If the dependency is missing,
+run `bun add @andireuter/boundedkit` in the consumer project. Bun installs
+from [npmjs.com](https://www.npmjs.com/package/@andireuter/boundedkit)
+by default without authentication. No checkout or registry setup is needed.
+If Bun requests GitHub credentials, check for an existing `@andireuter`
+registry override before changing any configuration.
+
 Import values and explicit types from the single ESM entry point
-`@andireuter/boundedkit`. Use the version selected by the project.
-For a local checkout, run `bun install --frozen-lockfile`, `bun run build`
-and `bun pm pack` inside its `bun/` directory. From the consumer, run
-`bun add` with the path to the archive. Keep the archive available for
-future installs.
+`@andireuter/boundedkit`.
 
 - Extend Entity or AggregateRoot, call `super(id)` and declare named
   properties. Keep the underlying `id.value` when mapping to a record.
@@ -33,14 +36,13 @@ future installs.
 
 ## Optional example
 
-From this skill directory, use a new directory beside the checkout.
-Build the package first. The command below uses its current version.
+From this skill directory, copy the example to a new directory and run it
+with the public package.
 
 ```sh
 scripts/copy_templates.sh /path/to/bun-example
 cd /path/to/bun-example
-archive=$(cd ../boundedkit/bun && bun pm pack --quiet)
-bun add "../boundedkit/bun/$archive"
+bun add @andireuter/boundedkit
 bun src/demo.ts
 ```
 

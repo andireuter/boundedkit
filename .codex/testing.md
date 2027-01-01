@@ -49,11 +49,12 @@ Only record locally observed results or completed CI runs.
 
 ## Reviewing docs and skills in consumers
 
-Use temporary sibling directories for a clean checkout, a SwiftPM project
-and a Bun project. Follow the [README](../README.md) installation steps
-as written. Compare both quick starts before and after appending the
-application snippets. Compile the DocC and packaged README snippets
-against the public packages.
+Use a temporary SwiftPM project beside a clean checkout and a separate
+Bun project. Follow the [README](../README.md) installation steps as written.
+Run `bun add @andireuter/boundedkit` in the Bun project with a clean home
+directory and no credentials to verify the default install from npmjs.com.
+Compare both quick starts before and after appending the application snippets.
+Compile the DocC and packaged README snippets against the public packages.
 
 For a skill review, point `CODEX_HOME` at a fresh temporary directory
 before following the skill installation steps. Check that Codex lists
