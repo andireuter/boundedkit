@@ -56,6 +56,14 @@ jobs in one workflow avoids relying on a second run from a
 
 ### npmjs.com
 
+Bun users install from [npmjs.com](https://www.npmjs.com/package/@andireuter/boundedkit)
+by default. Verify the [installation instructions](../bun/README.md#install-from-npm)
+in a fresh project with `bun add @andireuter/boundedkit` and no credentials.
+Check the published README, description and keywords against
+[`bun/README.md`](../bun/README.md) and [`bun/package.json`](../bun/package.json).
+[npm updates the README](https://docs.npmjs.com/about-package-readme-files/#updating-an-existing-package-readmemd-file)
+when a new version is published.
+
 The npm job uses [trusted publishing](https://docs.npmjs.com/trusted-publishers/)
 on a GitHub-hosted runner. Only this job has `id-token: write`. It uses
 the `npm` environment, restricted to the `main` branch in GitHub Settings.
@@ -92,8 +100,22 @@ GitHub makes this change permanent. Select **Re-run failed jobs** on
 the original workflow run to repeat the visibility check without
 uploading the archive again.
 
-Verify installation in a fresh project using the
-[Bun installation instructions](../bun/README.md#install-from-npm).
+#### Optional installation from GitHub Packages
+
+Only configure this registry for consumers that explicitly need GitHub
+Packages. [GitHub requires authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages)
+even for public packages. In the consumer's [`.npmrc`](https://bun.com/docs/pm/npmrc),
+map the scope and reference a token from the environment.
+
+```ini
+@andireuter:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with
+`read:packages` in the shell or secret manager. Keep the token out of Git.
+The scope mapping redirects `bun add @andireuter/boundedkit` to GitHub
+Packages. Remove the mapping to return to anonymous installs from npmjs.com.
 
 ## Repository setup and recovery
 

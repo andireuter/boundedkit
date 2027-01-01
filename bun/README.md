@@ -1,50 +1,21 @@
 # @andireuter/boundedkit
 
-Lightweight Domain-Driven Design building blocks for TypeScript with Bun.
-The ES2022 package has one ESM entry point, bundled declarations and zero
-production dependencies.
+BoundedKit is a Domain-Driven Design toolkit for Swift and TypeScript with Bun.
+This package provides the TypeScript implementation with one ES2022 module
+entry point, bundled declarations and zero production dependencies.
 
 ## Install from npm
 
-The public [npm package](https://www.npmjs.com/package/@andireuter/boundedkit)
-requires no authentication. Run this in your Bun project.
+Run this in your Bun project. Bun uses
+[npmjs.com](https://www.npmjs.com/package/@andireuter/boundedkit) by default.
+No account, token or checkout is required.
 
 ```sh
 bun add @andireuter/boundedkit
 ```
 
-If `.npmrc` maps `@andireuter` to GitHub Packages, remove that mapping
-to use the default npm registry.
-
-## Install from GitHub Packages
-
-GitHub's [npm registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages)
-requires authentication even for public packages. For a published
-release, add these lines to your consumer project's
-[`.npmrc`](https://bun.com/docs/pm/npmrc).
-
-```ini
-@andireuter:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-Set `NODE_AUTH_TOKEN` in your shell or secret manager to a GitHub personal
-access token (classic) with `read:packages`. Keep the token out of Git.
-
-```sh
-bun add @andireuter/boundedkit
-```
-
-## Install from a checkout
-
-From a project beside the `boundedkit` checkout, build the local archive
-and add it with Bun 1.5.0. Keep the archive for future installs.
-
-```sh
-(cd ../boundedkit/bun && bun install --frozen-lockfile && bun run build)
-archive=$(cd ../boundedkit/bun && bun pm pack --quiet)
-bun add "../boundedkit/bun/$archive"
-```
+If Bun asks for GitHub credentials, check whether `.npmrc` maps
+`@andireuter` to GitHub Packages. Remove that scope mapping to use npmjs.com.
 
 ## Model identity and values
 

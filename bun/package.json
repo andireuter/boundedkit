@@ -1,7 +1,18 @@
 {
   "name": "@andireuter/boundedkit",
   "version": "1.0.1",
-  "description": "Lightweight Domain-Driven Design building blocks for TypeScript.",
+  "description": "BoundedKit is a Domain-Driven Design toolkit for Swift and TypeScript with Bun.",
+  "keywords": [
+    "bun",
+    "ddd",
+    "domain-driven-design",
+    "javascript",
+    "nodejs",
+    "npm-package",
+    "swift",
+    "toolkit",
+    "typescript"
+  ],
   "license": "MIT",
   "author": "Andreas Reuter",
   "repository": {

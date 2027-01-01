@@ -13,6 +13,11 @@ dependencies. The manifest lives at the checkout root. Check deployment
 targets against macOS 13, iOS 16, tvOS 16, watchOS 9 or visionOS 1.
 Import BoundedKit where the standard Result factories are used.
 
+Swift-only projects need just SwiftPM. If the workspace also has a Bun
+consumer that needs BoundedKit, run `bun add @andireuter/boundedkit` in
+that consumer. Bun uses [npmjs.com](https://www.npmjs.com/package/@andireuter/boundedkit)
+by default without authentication.
+
 - Make concrete entities and aggregate roots final. Initialize stored
   properties before `super.init(id:)`. Use an existing EntityId when
   rehydrating. Handle the throwing integer initializer and preserve both
