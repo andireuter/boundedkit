@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {"id": "domain.v1.entity.generated", "operation": "generate"},
+    {"id": "domain.v1.entity.restored", "operation": "compare", "left": {"kind": "item", "key": "e1", "size": 2}, "right": {"kind": "item", "key": "e1", "size": 2}, "equal": true},
+    {"id": "domain.v1.entity.changed-state", "operation": "compare", "left": {"kind": "item", "key": "e1", "size": 0}, "right": {"kind": "item", "key": "e1", "size": 3}, "equal": true},
+    {"id": "domain.v1.entity.different-id", "operation": "compare", "left": {"kind": "item", "key": "e1", "size": 2}, "right": {"kind": "item", "key": "e2", "size": 2}, "equal": false},
+    {"id": "domain.v1.entity.different-type", "operation": "compare", "left": {"kind": "item", "key": "e1", "size": 2}, "right": {"kind": "revision", "key": "e1", "size": 2}, "equal": false},
+    {"id": "domain.v1.entity.id-kind", "operation": "compare", "left": {"kind": "item", "key": 7, "size": 2}, "right": {"kind": "item", "key": "7", "size": 2}, "equal": false},
+    {"id": "domain.v1.entity.zero", "operation": "compare", "left": {"kind": "item", "key": 0, "size": 1}, "right": {"kind": "item", "key": 0, "size": 2}, "equal": true},
+    {"id": "domain.v1.entity.empty", "operation": "compare", "left": {"kind": "item", "key": "", "size": 3}, "right": {"kind": "item", "key": "", "size": 3}, "equal": true}
+  ]
+}

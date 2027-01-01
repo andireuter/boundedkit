@@ -1,0 +1,17 @@
+{
+  "cases": [
+    { "id": "domain.v1.entity-id.generated", "operation": "generate" },
+    { "id": "domain.v1.entity-id.empty", "operation": "compare", "left": "", "right": "", "equal": true, "text": "" },
+    { "id": "domain.v1.entity-id.zero", "operation": "compare", "left": 0, "right": 0, "equal": true, "text": "0" },
+    { "id": "domain.v1.entity-id.kind", "operation": "compare", "left": "7", "right": 7, "equal": false, "text": "7" },
+    { "id": "domain.v1.entity-id.same-string", "operation": "compare", "left": "batch-7", "right": "batch-7", "equal": true, "text": "batch-7" },
+    { "id": "domain.v1.entity-id.different-string", "operation": "compare", "left": "ABC", "right": "abc", "equal": false, "text": "ABC" },
+    { "id": "domain.v1.entity-id.verbatim", "operation": "compare", "left": " 007 ", "right": "007", "equal": false, "text": " 007 " },
+    { "id": "domain.v1.entity-id.unicode", "operation": "compare", "left": "\u00e9", "right": "e\u0301", "equal": false, "text": "\u00e9" },
+    { "id": "domain.v1.entity-id.negative", "operation": "compare", "left": -42, "right": 42, "equal": false, "text": "-42" },
+    { "id": "domain.v1.entity-id.maximum", "operation": "compare", "left": 9007199254740991, "right": 9007199254740991, "equal": true, "text": "9007199254740991" },
+    { "id": "domain.v1.entity-id.minimum", "operation": "compare", "left": -9007199254740991, "right": -9007199254740991, "equal": true, "text": "-9007199254740991" },
+    { "id": "domain.v1.entity-id.overflow", "operation": "reject", "input": 9007199254740992 },
+    { "id": "domain.v1.entity-id.underflow", "operation": "reject", "input": -9007199254740992 }
+  ]
+}

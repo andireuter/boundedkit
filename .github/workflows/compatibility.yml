@@ -1,0 +1,36 @@
+name: Package consumers
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    runs-on: macos-26
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.x"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: bun/package.json
+      - run: bun install --frozen-lockfile
+        working-directory: bun
+      - run: scripts/check-consumers.sh
+      - name: Compile standalone example templates
+        run: scripts/run-examples.sh --build-only
+      - name: Check for tracked or unignored build artifacts
+        run: |
+          git ls-files --cached --ignored --exclude-standard
+          test -z "$(git ls-files --cached --ignored --exclude-standard)"
+          git status --short
+          test -z "$(git status --porcelain --untracked-files=all)"

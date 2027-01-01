@@ -1,0 +1,9 @@
+{
+  "cases": [
+    {"id": "domain.v1.domain-service.unit", "operation": "estimate", "items": 7, "minutes": 1, "rate": 7},
+    {"id": "domain.v1.domain-service.partial", "operation": "estimate", "items": 5, "minutes": 2, "rate": 2.5},
+    {"id": "domain.v1.domain-service.no-time", "operation": "estimate", "items": 3, "minutes": 0, "rate": 0},
+    {"id": "domain.v1.domain-service.negative-time", "operation": "estimate", "items": 3, "minutes": -1, "rate": 0},
+    {"id": "domain.v1.domain-service.negative-count", "operation": "estimate", "items": -2, "minutes": 5, "rate": 0}
+  ]
+}

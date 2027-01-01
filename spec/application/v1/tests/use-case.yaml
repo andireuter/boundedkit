@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"id": "application.v1.use-case.scalar", "operation": "execute", "input": 3, "output": 6},
+    {"id": "application.v1.use-case.zero", "operation": "execute", "input": 0, "output": 0},
+    {"id": "application.v1.use-case.rejected", "operation": "execute", "input": -1, "failure": "negative"},
+    {"id": "application.v1.use-case.unit", "operation": "complete"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "cases": [
+    {"id": "domain.v1.result.size", "operation": "ok", "value": 2},
+    {"id": "domain.v1.result.zero", "operation": "ok", "value": 0},
+    {"id": "domain.v1.result.false", "operation": "ok", "value": false},
+    {"id": "domain.v1.result.empty", "operation": "ok", "value": ""},
+    {"id": "domain.v1.result.record", "operation": "ok", "value": {"name": "status", "message": "Ready"}},
+    {"id": "domain.v1.result.void", "operation": "complete"},
+    {"id": "domain.v1.result.failure", "operation": "fail", "reason": "closed"}
+  ]
+}

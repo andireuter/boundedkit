@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {"id": "application.v1.validation-decorator.empty", "operation": "validate", "input": 0, "order": [], "reject": [], "calls": []},
+    {"id": "application.v1.validation-decorator.ordered", "operation": "validate", "input": 5, "order": ["c", "a", "b"], "reject": [], "calls": ["c", "a", "b"]},
+    {"id": "application.v1.validation-decorator.duplicate", "operation": "validate", "input": 0, "order": ["a", "a"], "reject": [], "calls": ["a", "a"]},
+    {"id": "application.v1.validation-decorator.first", "operation": "validate", "input": 2, "order": ["a", "b"], "reject": ["a", "b"], "calls": ["a"], "failure": "a"},
+    {"id": "application.v1.validation-decorator.middle", "operation": "validate", "input": -4, "order": ["a", "b", "c"], "reject": ["b", "c"], "calls": ["a", "b"], "failure": "b"},
+    {"id": "application.v1.validation-decorator.last", "operation": "validate", "input": 3, "order": ["a", "b"], "reject": ["b"], "calls": ["a", "b"], "failure": "b"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"id": "infrastructure.v1.mapper.string", "operation": "round-trip", "key": "batch-1", "limit": 8},
+    {"id": "infrastructure.v1.mapper.zero", "operation": "round-trip", "key": 0, "limit": 0},
+    {"id": "infrastructure.v1.mapper.empty", "operation": "round-trip", "key": "", "limit": 2},
+    {"id": "infrastructure.v1.mapper.invalid", "operation": "reject", "key": "bad", "limit": -1, "failure": "negative limit"}
+  ]
+}
