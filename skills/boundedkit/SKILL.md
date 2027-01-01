@@ -5,10 +5,11 @@ description: Model a bounded context with BoundedKit or review its language, agg
 
 # BoundedKit modeling
 
-For Swift consumers, use SwiftPM. For a Bun project that needs BoundedKit,
-run `bun add @andireuter/boundedkit` in that project. Bun uses
+For Swift consumers, use SwiftPM. In a Bun project, check `package.json`
+first. Keep the existing dependency version. Only if the dependency is
+missing, run `bun add @andireuter/boundedkit` in that project. Bun uses
 [npmjs.com](https://www.npmjs.com/package/@andireuter/boundedkit) by default
-without authentication. Preserve an existing dependency version.
+without authentication.
 
 Start from one operation the business recognizes. Read its request type,
 domain code, storage adapter and tests. Identify terms that mean different
