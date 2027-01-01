@@ -1,4 +1,13 @@
-# Initial release overview
+# Changelog
+
+## 1.0.0 (2027-01-01)
+
+
+### Features
+
+* introduce BoundedKit for Swift and Bun ([#1](https://github.com/andireuter/boundedkit/issues/1)) ([5206598](https://github.com/andireuter/boundedkit/commit/520659884a90e4f210ad85d03f615ca7984d2bb4))
+
+## Initial release overview
 
 - Added a Swift 6 package and a TypeScript ESM package with declarations.
   Both libraries have zero production dependencies.
