@@ -1,0 +1,6 @@
+{
+  "cases": [
+    {"id": "application.v1.use-case-error.message", "operation": "describe", "message": "  Invalid field – β  "},
+    {"id": "application.v1.use-case-error.empty", "operation": "describe", "message": ""}
+  ]
+}

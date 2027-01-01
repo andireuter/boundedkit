@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {"id": "application.v1.batch-integration.create", "operation": "append", "limit": 2, "closed": false, "sizes": [], "add": 0, "reads": 1, "writes": 1, "after": [0]},
+    {"id": "application.v1.batch-integration.append", "operation": "append", "limit": 3, "closed": false, "sizes": [7,3], "add": 2, "reads": 1, "writes": 1, "after": [7,3,2]},
+    {"id": "application.v1.batch-integration.validation", "operation": "append", "limit": -1, "closed": false, "sizes": [], "add": -1, "reads": 0, "writes": 0, "after": [], "failure": "negative size"},
+    {"id": "application.v1.batch-integration.mapping", "operation": "append", "limit": -1, "closed": false, "sizes": [], "add": 1, "reads": 1, "writes": 0, "after": [], "failure": "negative limit"},
+    {"id": "application.v1.batch-integration.closed", "operation": "append", "limit": 3, "closed": true, "sizes": [2], "add": 1, "reads": 1, "writes": 0, "after": [2], "failure": "closed"},
+    {"id": "application.v1.batch-integration.full", "operation": "append", "limit": 1, "closed": false, "sizes": [2], "add": 1, "reads": 1, "writes": 0, "after": [2], "failure": "full"}
+  ]
+}

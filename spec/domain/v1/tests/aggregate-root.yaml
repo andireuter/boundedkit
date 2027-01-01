@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {"id": "domain.v1.aggregate-root.restored", "operation": "compare", "left": "p1", "right": "p1", "kind": "batch", "equal": true},
+    {"id": "domain.v1.aggregate-root.different-id", "operation": "compare", "left": "p1", "right": "p2", "kind": "batch", "equal": false},
+    {"id": "domain.v1.aggregate-root.child", "operation": "compare", "left": "p1", "right": "p1", "kind": "item", "equal": false},
+    {"id": "domain.v1.aggregate-root.first-item", "operation": "append", "key": "p1", "count": 24, "closed": false, "sizes": [], "add": 2, "outcome": "accepted", "sizesAfter": [2]},
+    {"id": "domain.v1.aggregate-root.append", "operation": "append", "key": 0, "count": 3, "closed": false, "sizes": [2,0], "add": 3, "outcome": "accepted", "sizesAfter": [2,0,3]},
+    {"id": "domain.v1.aggregate-root.closed", "operation": "append", "key": "p1", "count": 12, "closed": true, "sizes": [2], "add": 3, "outcome": "closed", "sizesAfter": [2]},
+    {"id": "domain.v1.aggregate-root.full", "operation": "append", "key": "p1", "count": 1, "closed": false, "sizes": [0], "add": 2, "outcome": "full", "sizesAfter": [0]},
+    {"id": "domain.v1.aggregate-root.precedence", "operation": "append", "key": "", "count": 1, "closed": true, "sizes": [2], "add": 3, "outcome": "closed", "sizesAfter": [2]}
+  ]
+}

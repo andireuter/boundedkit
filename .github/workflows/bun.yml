@@ -1,0 +1,39 @@
+name: Bun
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: bun
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.x"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: bun/package.json
+      - name: Check the package version against the shared release
+        run: |
+          bun -e '
+            const config = await Bun.file("../release-please-config.json").json()
+            const versions = await Bun.file("../.release-please-manifest.json").json()
+            const expected = versions["."] ?? config.packages["."]["initial-version"]
+            const { version } = await Bun.file("package.json").json()
+            if (!expected || version !== expected) {
+              throw new Error("Expected BoundedKit " + expected + ", got " + version)
+            }
+          '
+      - run: bun install --frozen-lockfile
+      - run: bun run verify

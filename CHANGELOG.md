@@ -1,0 +1,20 @@
+# Initial release overview
+
+- Added a Swift 6 package and a TypeScript ESM package with declarations.
+  Both libraries have zero production dependencies.
+- Added immutable string and safe integer identifiers, entity equality by
+  concrete type and ID, aggregate roots and typed value comparisons.
+- Added result factories for typed success, void completion and failure.
+- Added asynchronous use cases, application errors, ordered validation
+  and bidirectional mapping contracts.
+- Specified repository and domain service roles for individual contexts.
+- Fixed the TypeScript result factories' handling of plain records with
+  `name` and `message` fields. Kept each mutable validation decorator's
+  input and error types fixed across references.
+- Added 77 shared cases, native test suites, parity checks and four CI
+  workflows. Package checks exercise independent consumers.
+- Configured Release Please to manage one changelog, version and Git tag
+  for the Swift and TypeScript packages. Each new release publishes
+  `@andireuter/boundedkit` to GitHub Packages and checks public visibility.
+- Added three Codex skills, two runnable example projects, DocC documentation
+  and a [Swift and TypeScript API guide](docs/api.md).

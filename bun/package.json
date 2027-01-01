@@ -1,0 +1,45 @@
+{
+  "name": "@andireuter/boundedkit",
+  "version": "1.0.0",
+  "description": "Lightweight Domain-Driven Design building blocks for TypeScript.",
+  "license": "MIT",
+  "author": "Andreas Reuter",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andireuter/boundedkit.git",
+    "directory": "bun"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "packageManager": "bun@1.5.0",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "lint": "eslint . && prettier --config .prettierrc.json --check . ../scripts/parity.ts ../scripts/consumers/consumer.mts",
+    "typecheck": "tsc --noEmit",
+    "build": "bun build src/index.ts --target=node --format=esm --outdir=dist && tsc -p tsconfig.build.json",
+    "verify": "bun run lint && bun run typecheck && bun test && bun run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/bun": "1.5.0",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  }
+}

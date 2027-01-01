@@ -1,0 +1,24 @@
+name: Shared behavior
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: macos-26
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: bun/package.json
+      - run: bun install --frozen-lockfile
+        working-directory: bun
+      - run: bun scripts/parity.ts

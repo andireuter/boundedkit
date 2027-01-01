@@ -1,0 +1,141 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bun:
+    uses: ./.github/workflows/bun.yml
+  swift:
+    uses: ./.github/workflows/swift.yml
+  parity:
+    uses: ./.github/workflows/parity.yml
+  consumers:
+    uses: ./.github/workflows/compatibility.yml
+
+  release-please:
+    if: github.ref == 'refs/heads/main'
+    needs: [bun, swift, parity, consumers]
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: release-please-main
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      # Release Please reads the current branch. Skip superseded CI runs.
+      - name: Check that main still points to the verified commit
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$head" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "A newer commit is on main. Its workflow will handle the release."
+          fi
+      - name: Update the release PR or release a merged PR
+        id: release
+        if: steps.head.outputs.current == 'true'
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        with:
+          token: ${{ github.token }}
+          target-branch: main
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    name: Publish to GitHub Packages
+    needs: release-please
+    if: github.repository == 'andireuter/boundedkit' && needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    defaults:
+      run:
+        working-directory: bun
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24.x"
+          package-manager-cache: false
+          registry-url: https://npm.pkg.github.com
+          scope: "@andireuter"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: bun/package.json
+      - name: Verify the released commit and package
+        env:
+          RELEASE_SHA: ${{ needs.release-please.outputs.sha }}
+          RELEASE_TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          bun -e '
+            const tag = process.env.RELEASE_TAG
+            const versions = await Bun.file("../.release-please-manifest.json").json()
+            const pkg = await Bun.file("package.json").json()
+            if (!tag || versions["."] !== tag || pkg.version !== tag) {
+              throw new Error("Release tag, manifest and package version must match")
+            }
+            if (pkg.name !== "@andireuter/boundedkit" || pkg.publishConfig?.registry !== "https://npm.pkg.github.com") {
+              throw new Error("Unexpected package name or registry")
+            }
+            if (pkg.publishConfig.access !== "public") {
+              throw new Error("BoundedKit must request public access")
+            }
+          '
+      - name: Build the release archive
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          test -s dist/index.js
+          test -s dist/index.d.ts
+          bun pm pack --ignore-scripts --filename boundedkit.tgz
+      - name: Publish the archive
+        run: npm publish ./boundedkit.tgz --registry=https://npm.pkg.github.com --access public --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+
+  verify-visibility:
+    name: Verify public package visibility
+    needs: publish
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: read
+    steps:
+      - name: Check GitHub Packages visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A new package may take a few seconds to appear in the API.
+          for delay in 0 5 10; do
+            sleep "$delay"
+            visibility=$(gh api users/andireuter/packages/npm/boundedkit --jq .visibility) || continue
+            if [[ "$visibility" == "public" ]]; then
+              echo "@andireuter/boundedkit is public on GitHub Packages."
+              exit 0
+            fi
+            if [[ "$visibility" == "private" || "$visibility" == "internal" ]]; then
+              echo "::error::Set @andireuter/boundedkit to Public in Package settings → Change visibility, then re-run this job."
+              exit 1
+            fi
+          done
+          echo "::error::Could not read package visibility from GitHub. Re-run this job to verify it."
+          exit 1

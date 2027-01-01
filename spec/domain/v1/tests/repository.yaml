@@ -1,0 +1,8 @@
+{
+  "cases": [
+    {"id": "domain.v1.repository.missing", "operation": "lookup", "writes": [], "query": "unknown", "expectedCount": null},
+    {"id": "domain.v1.repository.restore", "operation": "lookup", "writes": [{"key": "p1", "count": 20}], "query": "p1", "expectedCount": 20},
+    {"id": "domain.v1.repository.replace", "operation": "lookup", "writes": [{"key": "", "count": 23},{"key": "", "count": 0}], "query": "", "expectedCount": 0},
+    {"id": "domain.v1.repository.kind", "operation": "lookup", "writes": [{"key": 0, "count": 10},{"key": "0", "count": 14}], "query": 0, "expectedCount": 10}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "cases": [
+    {"id": "application.v1.validator.above", "operation": "check", "input": 8, "minimum": 3, "accepted": true},
+    {"id": "application.v1.validator.boundary", "operation": "check", "input": 0, "minimum": 0, "accepted": true},
+    {"id": "application.v1.validator.below", "operation": "check", "input": -1, "minimum": 0, "accepted": false, "failure": "below minimum"}
+  ]
+}

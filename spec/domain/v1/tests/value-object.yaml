@@ -1,0 +1,11 @@
+{
+  "cases": [
+    {"id": "domain.v1.value-object.same", "operation": "compare", "left": {"kind": "capacity", "count": 0}, "right": {"kind": "capacity", "count": 0}, "equal": true},
+    {"id": "domain.v1.value-object.different", "operation": "compare", "left": {"kind": "capacity", "count": 15}, "right": {"kind": "capacity", "count": 14}, "equal": false},
+    {"id": "domain.v1.value-object.different-type", "operation": "compare", "left": {"kind": "capacity", "count": 12}, "right": {"kind": "offset", "count": 12}, "equal": false},
+    {"id": "domain.v1.value-object.label", "operation": "compare", "left": {"kind": "label", "label": "alpha"}, "right": {"kind": "label", "label": "alpha"}, "equal": true},
+    {"id": "domain.v1.value-object.nested", "operation": "compare", "left": {"kind": "settings", "count": 14, "label": "alpha"}, "right": {"label": "alpha", "count": 14, "kind": "settings"}, "equal": true},
+    {"id": "domain.v1.value-object.capacity", "operation": "compare", "left": {"kind": "settings", "count": 14, "label": "alpha"}, "right": {"kind": "settings", "count": 15, "label": "alpha"}, "equal": false},
+    {"id": "domain.v1.value-object.name", "operation": "compare", "left": {"kind": "settings", "count": 14, "label": "alpha"}, "right": {"kind": "settings", "count": 14, "label": "beta"}, "equal": false}
+  ]
+}
