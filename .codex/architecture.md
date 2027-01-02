@@ -31,7 +31,11 @@ In Go, embed Root in the aggregate to satisfy the AggregateRoot interface.
 Use cases accept context.Context first. The caller owns goroutine lifetimes.
 
 Use Swift 6 with checked concurrency, native value types and Swift Testing.
-Use strict TypeScript with one ESM export and declarations. Use Go 1.26
-with one root package and standard library imports. Keep all production
-dependency graphs empty. Keep examples isolated from tests.
+Use strict TypeScript with one ESM export and declarations. Keep the Go 1.26
+module and [public package](../boundedkit.go) at the root so callers
+import `github.com/andireuter/boundedkit`. Put the implementation and
+tests in [go/](../go/). Expose types with aliases and forward functions
+at the root. Keep the implementation independent of the public package.
+Keep all three libraries free of external production dependencies.
+Keep examples isolated from tests.
 Reusable test doubles belong outside library targets.

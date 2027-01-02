@@ -81,6 +81,9 @@ go mod edit -replace=github.com/andireuter/boundedkit=../boundedkit
 go mod edit -require=github.com/andireuter/boundedkit@v0.0.0
 ```
 
+In both cases, import `bk "github.com/andireuter/boundedkit"`. The
+[root package](boundedkit.go) exposes the [implementation in `go/`](go/).
+
 ## Quick start
 
 A batch can change capacity while retaining its identity. Model the capacity
@@ -385,6 +388,7 @@ For Go, use `$boundedkit-go`.
 ## Development and parity
 
 Use Bun 1.5.0, Swift 6 and Go 1.26 or later. DocC validation uses Xcode.
+The release tag check uses Git and jq with a temporary local remote.
 The packed module consumer check also uses Node.js. From the repository root run
 
 ```sh
@@ -397,6 +401,7 @@ go mod tidy -diff
 go vet ./...
 go test -race ./...
 scripts/check-go-skill.sh
+scripts/check-go-tag.sh
 bun scripts/parity.ts
 scripts/check-consumers.sh
 scripts/run-examples.sh --build-only

@@ -81,6 +81,15 @@ The SwiftPM tag `1.1.0` and the manually added Go tag `v1.1.0` point to
 [Go tag regression test](../scripts/check-go-tag.sh) exercised future
 release tagging against a local Git remote.
 
+### Go package layout
+
+The [implementation and tests](../go/) live together. The
+[root package](../boundedkit.go) exposes the same import path through
+type aliases and forwarding functions. Go 1.26.9 and 1.27.3 passed vet,
+race checks, the standalone consumer and the skill regressions through
+the public import. Go 1.27.3 reported 100% combined statement coverage
+and passed the bounded string ID fuzz run.
+
 ### Go review
 
 A regression test reproduced lost rules when copied decorators appended

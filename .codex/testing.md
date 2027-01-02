@@ -11,11 +11,13 @@ and `scripts/check-docs.sh`. The latter runs SwiftPM and Xcode's DocC with
 warnings as errors. Use the public module for Swift Testing.
 Keep reusable doubles inside the language projects.
 
-For Go, run `gofmt -l *.go scripts/consumers/go skills/boundedkit-go/assets/templates`,
+For Go, run `gofmt -l boundedkit.go go scripts/consumers/go skills/boundedkit-go/assets/templates`,
 `go mod tidy -diff`, `go mod verify`, `go vet ./...` and `go test -race ./...`
 at the root.
-Use the external `boundedkit_test` package for shared cases and neutral
-models. Run `go test -fuzz=FuzzStringID -fuzztime=5s .` for a bounded
+Keep tests in `go/` in the external `boundedkit_test` package. Exercise the
+root import path so missing aliases and forwarders fail in the consumer
+API tests. For combined coverage, run `go test -coverpkg=./... ./go`.
+Run `go test -fuzz=FuzzStringID -fuzztime=5s ./go` for a bounded
 UTF-8 check. The separate consumer uses a local replacement for this
 checkout. Run it with `GOWORK=off go run -C scripts/consumers/go .`.
 
