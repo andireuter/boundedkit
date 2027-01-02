@@ -72,8 +72,14 @@ listed all nine as enabled repository skills with an isolated Codex home.
 In a clean copy, Bun 1.5.0 passed 88 tests and Swift 6.4.4 passed 19 tests.
 Each of the three implementations reported the same 77 required cases. The checker
 rejected skipped, duplicate and empty Go reports. The package consumer
-script, standalone example builds and actionlint passed locally. Hosted
-checks and a release of the Go implementation remain unverified.
+script, standalone example builds and actionlint passed locally.
+
+Hosted checks passed for [1.1.0](https://github.com/andireuter/boundedkit/releases/tag/1.1.0).
+The SwiftPM tag `1.1.0` and the manually added Go tag `v1.1.0` point to
+`95c0d09`. A fresh Go consumer without a replacement installed and verified
+`v1.1.0`. SwiftPM resolved the exact version to the same commit. The
+[Go tag regression test](../scripts/check-go-tag.sh) exercised future
+release tagging against a local Git remote.
 
 ### Go review
 

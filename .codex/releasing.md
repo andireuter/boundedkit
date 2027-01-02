@@ -2,8 +2,9 @@
 
 Follow the [release guide](../docs/releases.md). Treat the repository as
 one release unit. Keep the root Release Please config, manifest, Bun
-package version, changelog and unprefixed SwiftPM tag aligned. Let the
-release PR update the manifest. Do not set a standing version override.
+package version, changelog and unprefixed SwiftPM tag aligned. The Go
+tag adds a leading `v` and points to the same commit. Let the release PR
+update the manifest. Do not set a standing version override.
 
 A breaking change to any public API or shared contract requires a
 major release. Additive behavior is minor and compatible fixes are patches.
@@ -13,16 +14,18 @@ Use Conventional Commits for the final commit messages on main.
 Review the parity matrix, API documentation, supported platforms, MIT
 notices, dependency lists and changelog. Verify a clean checkout, the Bun
 archive, the independent SwiftPM and Go consumers and the installed skill
-templates. Bare SwiftPM tags do not establish Go semantic versions. Use
-a commit containing go.mod for Go checks after release.
+templates. After a release, verify both remote tags and install the
+versioned Go module in a fresh consumer without a local replacement.
 The four read-only workflows run on PRs and are called by Release Please
 on main. The Bun job checks version consistency. Use Bun to reconcile
 the lockfile if dependencies changed.
 
-Merging a release PR authorizes automation to create the tag and GitHub
-release after verification. When Release Please creates a release, the
-same workflow builds a single archive from the released commit. Keep
-public access in the Bun manifest and select each registry explicitly
+Merging a release PR authorizes automation to create both tags and one
+GitHub release after verification. When Release Please creates a release,
+the Go job checks the root module path and mirrors the SwiftPM tag without
+overwriting any existing tag. An independent job builds a single archive
+from the released commit.
+Keep public access in the Bun manifest and select each registry explicitly
 in its publish job. Only the GitHub Packages job gets package write
 access. Only the npmjs.com job gets an OIDC token, through the `npm`
 environment restricted to main. Keep credentials out of builds.

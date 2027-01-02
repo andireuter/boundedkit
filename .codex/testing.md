@@ -65,6 +65,12 @@ on PRs. Release Please calls the same four workflows on pushes to main.
 Check the workflow files with actionlint after changing triggers or job
 permissions. See the [release guide](../docs/releases.md) for the live
 workflow and the built-in token's approval behavior.
+
+Run `scripts/check-go-tag.sh` with Bash, Git and jq. It uses a temporary
+local remote to check Go tag creation, retries, release candidates,
+major version paths and refusal to change conflicting tags. The Go job
+runs the same checks on PRs and on main.
+
 For publishing changes, simulate a release in a temporary copy. Check
 that mismatched metadata fails, then build the archive and append
 `--dry-run --offline` to both npm publish commands. Verify the intended

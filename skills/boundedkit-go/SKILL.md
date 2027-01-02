@@ -8,7 +8,9 @@ description: Integrate github.com/andireuter/boundedkit into a Go project, imple
 Use the shared `boundedkit` skill for modeling decisions when available.
 Run `go version` and `go env GOMOD GOWORK` in the consumer. Preserve its
 dependency versions and workspace. Import `bk "github.com/andireuter/boundedkit"`
-with Go 1.26 or later.
+with Go 1.26 or later. To add the first tagged release to a module, run
+`go get github.com/andireuter/boundedkit@v1.1.0`. Use the requested Go
+version tag when the consumer targets a later release.
 
 For a new project beside a local `boundedkit` checkout, run these commands
 in the empty project directory. Substitute its module path for the example.
@@ -19,9 +21,8 @@ go mod edit -replace=github.com/andireuter/boundedkit=../boundedkit
 go mod edit -require=github.com/andireuter/boundedkit@v0.0.0
 ```
 
-Use `v0.0.0` only with the local replacement. For a remote dependency, use
-`go get github.com/andireuter/boundedkit@REVISION`, replacing `REVISION` with
-a commit containing the Go module. After adding imports, check `go mod tidy -diff`.
+Use `v0.0.0` only with the local replacement. After adding imports, check
+`go mod tidy -diff`.
 
 ## Model an operation
 

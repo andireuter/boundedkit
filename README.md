@@ -9,7 +9,7 @@ put invariants on aggregate roots and compose application operations from
 typed rules. Your application chooses its lifecycle, dependency injection,
 storage and transport.
 
-The Swift and TypeScript packages share one [release version](docs/releases.md).
+All three libraries share one [release version](docs/releases.md).
 See the [API guide](docs/api.md), [implementation status](.codex/implementation.md)
 and [feature matrix](.codex/parity.md).
 
@@ -64,18 +64,22 @@ async function. Both paths resolve to the same constructors.
 
 ### Go 1.26
 
-The [Go module](go.mod) uses only the standard library. To try this checkout,
-create a directory named `go-example` beside `boundedkit` and run these
-commands inside it. The local replacement belongs in the consumer project.
+The [Go module](go.mod) uses only the standard library. To install the
+first tagged Go release in an existing module, run
+
+```sh
+go get github.com/andireuter/boundedkit@v1.1.0
+```
+
+Use `@latest` for the latest release. To try a local checkout, create a
+directory named `go-example` beside `boundedkit` and run these commands
+inside it. The local replacement belongs in the consumer project.
 
 ```sh
 go mod init example.com/quickstart
 go mod edit -replace=github.com/andireuter/boundedkit=../boundedkit
 go mod edit -require=github.com/andireuter/boundedkit@v0.0.0
 ```
-
-The existing SwiftPM release tags predate the Go module. See
-[releasing](docs/releases.md) for Go version selection.
 
 ## Quick start
 
