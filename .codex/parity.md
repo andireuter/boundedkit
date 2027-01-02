@@ -1,26 +1,51 @@
 # Feature parity
 
-| Feature | Specification | Bun implementation | Swift implementation | Shared tests | Verification status |
-| --- | --- | --- | --- | --- | --- |
-| EntityId | [v1](../spec/domain/v1/entity-id.md) | [TypeScript](../bun/src/domain/EntityId.ts) | [Swift](../swift/Sources/BoundedKit/Domain/EntityId.swift) | [13 cases](../spec/domain/v1/tests/entity-id.yaml) | Verified locally in both suites |
-| Entity | [v1](../spec/domain/v1/entity.md) | [TypeScript](../bun/src/domain/Entity.ts) | [Swift](../swift/Sources/BoundedKit/Domain/Entity.swift) | [8 cases](../spec/domain/v1/tests/entity.yaml) | Verified locally |
-| AggregateRoot | [v1](../spec/domain/v1/aggregate-root.md) | [TypeScript](../bun/src/domain/AggregateRoot.ts) | [Swift](../swift/Sources/BoundedKit/Domain/AggregateRoot.swift) | [8 cases](../spec/domain/v1/tests/aggregate-root.yaml) | Verified locally |
-| ValueObject | [v1](../spec/domain/v1/value-object.md) | [TypeScript](../bun/src/domain/ValueObject.ts) | [Swift](../swift/Sources/BoundedKit/Domain/ValueObject.swift) | [7 cases](../spec/domain/v1/tests/value-object.yaml) | Verified locally |
-| Result | [v1](../spec/domain/v1/result.md) | [TypeScript](../bun/src/domain/Result.ts) | [Swift](../swift/Sources/BoundedKit/Domain/Result.swift) | [7 cases](../spec/domain/v1/tests/result.yaml) | Verified locally |
-| Repository | [v1](../spec/domain/v1/repository.md) | [TypeScript](../bun/mocks/BatchRepository.ts) | [Swift](../swift/Tests/BoundedKitTests/BatchRepository.swift) | [4 cases](../spec/domain/v1/tests/repository.yaml) | Test model verified locally |
-| DomainService | [v1](../spec/domain/v1/domain-service.md) | [TypeScript](../bun/mocks/Throughput.ts) | [Swift](../swift/Tests/BoundedKitTests/Throughput.swift) | [5 cases](../spec/domain/v1/tests/domain-service.yaml) | Test model verified locally |
-| UseCase | [v1](../spec/application/v1/use-case.md) | [TypeScript](../bun/src/application/UseCase.ts) | [Swift](../swift/Sources/BoundedKit/Application/UseCase.swift) | [4 cases](../spec/application/v1/tests/use-case.yaml) | Verified locally |
-| UseCaseError | [v1](../spec/application/v1/use-case-error.md) | [TypeScript](../bun/src/application/UseCaseError.ts) | [Swift](../swift/Sources/BoundedKit/Application/UseCaseError.swift) | [2 cases](../spec/application/v1/tests/use-case-error.yaml) | Verified locally |
-| Validator | [v1](../spec/application/v1/validator.md) | [TypeScript](../bun/src/application/Validator.ts) | [Swift](../swift/Sources/BoundedKit/Application/Validator.swift) | [3 cases](../spec/application/v1/tests/validator.yaml) | Verified locally |
-| ValidationDecorator | [v1](../spec/application/v1/validation-decorator.md) | [TypeScript](../bun/src/application/ValidationDecorator.ts) | [Swift](../swift/Sources/BoundedKit/Application/ValidationDecorator.swift) | [6 cases](../spec/application/v1/tests/validation-decorator.yaml) | Verified locally |
-| Mapper | [v1](../spec/infrastructure/v1/mapper.md) | [TypeScript](../bun/src/infrastructure/Mapper.ts) | [Swift](../swift/Sources/BoundedKit/Infrastructure/Mapper.swift) | [4 cases](../spec/infrastructure/v1/tests/mapper.yaml) | Verified locally |
-| Batch integration | [v1](../spec/application/v1/batch-integration.md) | [TypeScript](../bun/tests/integration/Batch.test.ts) | [Swift](../swift/Tests/BoundedKitTests/BatchIntegrationTests.swift) | [6 cases](../spec/application/v1/tests/batch-integration.yaml) | Verified locally |
+| Feature | Specification | Bun implementation | Swift implementation | Go implementation | Shared tests | Verification status |
+| --- | --- | --- | --- | --- | --- | --- |
+| EntityId | [v1](../spec/domain/v1/entity-id.md) | [TypeScript](../bun/src/domain/EntityId.ts) | [Swift](../swift/Sources/BoundedKit/Domain/EntityId.swift) | [Go](../entity.go) | [13 cases](../spec/domain/v1/tests/entity-id.yaml) | Verified locally |
+| Entity | [v1](../spec/domain/v1/entity.md) | [TypeScript](../bun/src/domain/Entity.ts) | [Swift](../swift/Sources/BoundedKit/Domain/Entity.swift) | [Go](../entity.go) | [8 cases](../spec/domain/v1/tests/entity.yaml) | Verified locally |
+| AggregateRoot | [v1](../spec/domain/v1/aggregate-root.md) | [TypeScript](../bun/src/domain/AggregateRoot.ts) | [Swift](../swift/Sources/BoundedKit/Domain/AggregateRoot.swift) | [Go](../entity.go) | [8 cases](../spec/domain/v1/tests/aggregate-root.yaml) | Verified locally |
+| ValueObject | [v1](../spec/domain/v1/value-object.md) | [TypeScript](../bun/src/domain/ValueObject.ts) | [Swift](../swift/Sources/BoundedKit/Domain/ValueObject.swift) | [Go](../entity.go) | [7 cases](../spec/domain/v1/tests/value-object.yaml) | Verified locally |
+| Result | [v1](../spec/domain/v1/result.md) | [TypeScript](../bun/src/domain/Result.ts) | [Swift](../swift/Sources/BoundedKit/Domain/Result.swift) | [Go](../result.go) | [7 cases](../spec/domain/v1/tests/result.yaml) | Verified locally |
+| Repository | [v1](../spec/domain/v1/repository.md) | [TypeScript](../bun/mocks/BatchRepository.ts) | [Swift](../swift/Tests/BoundedKitTests/BatchRepository.swift) | [Go](../domain_test.go) | [4 cases](../spec/domain/v1/tests/repository.yaml) | Test model verified locally |
+| DomainService | [v1](../spec/domain/v1/domain-service.md) | [TypeScript](../bun/mocks/Throughput.ts) | [Swift](../swift/Tests/BoundedKitTests/Throughput.swift) | [Go](../domain_test.go) | [5 cases](../spec/domain/v1/tests/domain-service.yaml) | Test model verified locally |
+| UseCase | [v1](../spec/application/v1/use-case.md) | [TypeScript](../bun/src/application/UseCase.ts) | [Swift](../swift/Sources/BoundedKit/Application/UseCase.swift) | [Go](../application.go) | [4 cases](../spec/application/v1/tests/use-case.yaml) | Verified locally |
+| UseCaseError | [v1](../spec/application/v1/use-case-error.md) | [TypeScript](../bun/src/application/UseCaseError.ts) | [Swift](../swift/Sources/BoundedKit/Application/UseCaseError.swift) | [Go](../application.go) | [2 cases](../spec/application/v1/tests/use-case-error.yaml) | Verified locally |
+| Validator | [v1](../spec/application/v1/validator.md) | [TypeScript](../bun/src/application/Validator.ts) | [Swift](../swift/Sources/BoundedKit/Application/Validator.swift) | [Go](../application.go) | [3 cases](../spec/application/v1/tests/validator.yaml) | Verified locally |
+| ValidationDecorator | [v1](../spec/application/v1/validation-decorator.md) | [TypeScript](../bun/src/application/ValidationDecorator.ts) | [Swift](../swift/Sources/BoundedKit/Application/ValidationDecorator.swift) | [Go](../application.go) | [6 cases](../spec/application/v1/tests/validation-decorator.yaml) | Verified locally |
+| Mapper | [v1](../spec/infrastructure/v1/mapper.md) | [TypeScript](../bun/src/infrastructure/Mapper.ts) | [Swift](../swift/Sources/BoundedKit/Infrastructure/Mapper.swift) | [Go](../mapper.go) | [4 cases](../spec/infrastructure/v1/tests/mapper.yaml) | Verified locally |
+| Batch integration | [v1](../spec/application/v1/batch-integration.md) | [TypeScript](../bun/tests/integration/Batch.test.ts) | [Swift](../swift/Tests/BoundedKitTests/BatchIntegrationTests.swift) | [Go](../integration_test.go) | [6 cases](../spec/application/v1/tests/batch-integration.yaml) | Verified locally |
+
+## Go v1
+
+The [Go adapter](../shared_test.go) checks the same 77 cases as Bun and Swift.
+The checker rejected a Go report missing `domain.v1.entity-id.generated`,
+a double run with 154 reports and an empty report. Go reports a case after
+its cleanups so that a late skip cannot count as a pass.
+
+- [EntityID](../entity.go) is a comparable value. StringID checks UTF-8 and
+  IntegerID checks the shared range. The zero value is the empty string ID.
+  SameEntity compares the dynamic type and ID, including through interfaces.
+  Root supplies the aggregate distinction. SameValue checks the concrete
+  type before calling Equal. The domain owns collection order and copying.
+- [Result](../result.go) uses a separate failure flag. An empty message can
+  be a failure and zero can be a success. OK rejects errors and Fail rejects
+  nil errors as programming mistakes. A nil interface declared as an error
+  cannot pass through OK. A nil data pointer can. Unit represents absent data.
+- [Use cases](../application.go) take a context and return the typed result
+  in the caller's goroutine. The host chooses how to schedule the call.
+  The validation decorator uses the initial registration count, including
+  duplicates. Go value copies can append rules independently in one
+  goroutine. Pointers share the same registrations.
+  The [integration tests](../integration_test.go) cover record restoration,
+  identity preservation and read and write counts.
 
 ## EntityId v1
 
-The [Bun adapter](../bun/tests/domain/EntityId.shared.test.ts) and
+The [Bun adapter](../bun/tests/domain/EntityId.shared.test.ts),
 [Swift adapter](../swift/Tests/BoundedKitTests/EntityIdSharedTests.swift)
-read one fixture. The checker matched the required inventory with both
+and [Go adapter](../entity_test.go) read one fixture.
+The checker matched the required inventory with all three
 execution reports. Controlled failures in a temporary copy confirmed that
 omitting a fixture case or skipping a passing-suite test fails parity.
 
@@ -55,23 +80,28 @@ Both accept a data record with `name` and `message` as a success. Swift
 requires conformance to Error for failures. TypeScript checks the declared
 Error members and retains an instance check for widened or untyped inputs.
 
-Repository and DomainService refer to test models. Both suites use an
-asynchronous batch repository and a throughput calculation. Missing roots
-map to Swift `nil` or TypeScript `undefined`. Contexts own their operations.
+Repository and DomainService refer to test models. Each suite uses a
+batch repository and a throughput calculation. Missing roots map to Swift
+`nil`, TypeScript `undefined` or a false Go lookup flag. Contexts own their
+operations.
 
 ## Application and infrastructure v1
 
 The application, mapping and integration suites add 25 shared cases,
-bringing the total to 77. Use cases return asynchronous typed outcomes,
-with unit input or output for a command that needs neither. Swift supplies
-a Sendable error struct and TypeScript an Error subclass.
+bringing the total to 77. Swift and TypeScript use cases return asynchronous
+typed outcomes. Go passes a context and the request to Execute. Swift
+supplies a Sendable error struct, TypeScript an Error subclass and Go a
+defined string type implementing error.
 
 The mutable decorators keep their input and failure types fixed across
 references. Swift applies this automatically. TypeScript declares both
 parameters invariant. The [package consumer](../scripts/consumers/consumer.mts)
-checks the emitted declarations for invalid assignments.
+checks the emitted declarations for invalid assignments. In a separate
+Go compile check, the compiler rejected narrowing the input, widening the
+failure, treating a child as a root, using a command result as a query
+result and passing an ordinary record to Fail.
 
-Both validation decorators check a snapshot of the registrations in order,
+All three validation decorators check a snapshot of the registrations in order,
 stop at the first rejection and return void success otherwise. A mapper
 restores a typed result and projects a domain value synchronously.
 The neutral integration scenario checks read and write counts, refusal

@@ -85,8 +85,13 @@ export function inventory(directory: string): string[] {
   return required
 }
 
-function run(command: string, cwd: string, required: string[]) {
-  const result = spawnSync(command, ["test"], {
+function run(
+  command: string,
+  cwd: string,
+  required: string[],
+  args: string[] = [],
+) {
+  const result = spawnSync(command, ["test", ...args], {
     cwd,
     encoding: "utf8",
     env: { ...process.env, BOUNDEDKIT_PARITY: "1" },
@@ -106,5 +111,9 @@ if (import.meta.main) {
   const required = inventory(join(root, "spec"))
   run("bun", join(root, "bun"), required)
   run("swift", root, required)
-  console.log(`Parity verified for ${required.length} cases in Bun and Swift.`)
+  // Go suppresses passing test output without -v and can replay cached reports.
+  run("go", root, required, ["-v", "-count=1", "./..."])
+  console.log(
+    `Parity verified for ${required.length} cases in Bun, Swift and Go.`,
+  )
 }

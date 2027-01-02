@@ -13,6 +13,14 @@ trap 'rm -rf "$work"' EXIT
 ln -s "$root" "$work/boundedkit"
 skills/boundedkit-swift/scripts/copy_templates.sh "$work/swift-example"
 skills/boundedkit-bun/scripts/copy_templates.sh "$work/bun-example"
+skills/boundedkit-go/scripts/copy_templates.sh "$work/go-example"
+
+GOWORK=off go mod tidy -C "$work/go-example" -diff
+GOWORK=off go vet -C "$work/go-example" ./...
+GOWORK=off go build -C "$work/go-example" -o "$work/go-demo" .
+if [[ $# == 0 ]]; then
+  "$work/go-demo"
+fi
 
 swift format lint --strict --recursive skills/boundedkit-swift/assets/templates
 swift build --package-path "$work/swift-example" -Xswiftc -warnings-as-errors

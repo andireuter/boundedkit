@@ -6,6 +6,8 @@ root=$PWD
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
+GOWORK=off go run -C scripts/consumers/go .
+
 swift run --package-path scripts/consumers/swift --scratch-path "$work/swift" \
   -Xswiftc -warnings-as-errors Consumer
 
@@ -29,4 +31,4 @@ node consumer.mjs
 node --input-type=commonjs -e 'import("@andireuter/boundedkit").then(({ EntityId }) => {
   if (new EntityId(0).value !== 0) throw new Error("Dynamic import failed")
 })'
-echo "SwiftPM, declarations, Bun and Node.js passed."
+echo "Go, SwiftPM, declarations, Bun and Node.js passed."

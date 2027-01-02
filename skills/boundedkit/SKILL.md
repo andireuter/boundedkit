@@ -1,13 +1,15 @@
 ---
 name: boundedkit
-description: Model a bounded context with BoundedKit or review its language, aggregate boundaries, identity, invariants, validation and storage contracts in Swift or TypeScript.
+description: Model a bounded context with BoundedKit or review its language, aggregate boundaries, identity, invariants, validation and storage contracts in Swift, TypeScript or Go.
 ---
 
 # BoundedKit modeling
 
-For Swift consumers, use SwiftPM. In a Bun project, check `package.json`
-first. Keep the existing dependency version. Only if the dependency is
-missing, run `bun add @andireuter/boundedkit` in that project. Bun uses
+For Swift consumers, use SwiftPM. For Go, inspect the consumer's `go.mod`
+and any workspace before adding `github.com/andireuter/boundedkit`.
+In a Bun project, check `package.json` first. Keep the existing dependency
+version. If the dependency is missing, run `bun add @andireuter/boundedkit`
+in that project. Bun uses
 [npmjs.com](https://www.npmjs.com/package/@andireuter/boundedkit) by default
 without authentication.
 
@@ -39,7 +41,7 @@ root and existing child IDs, and a record round trip preserves their kinds.
 Check that invalid input prevents lookup and a rejected change prevents
 saving. Use the consumer's public package imports and native test runner.
 
-For implementation details use the matching `boundedkit-swift` or
-`boundedkit-bun` skill when available. Keep example vocabulary out of
-library tests. When working on BoundedKit itself, follow its versioned
-specification and parity workflow.
+For implementation details use the matching `boundedkit-swift`,
+`boundedkit-bun` or `boundedkit-go` skill when available. Keep example
+vocabulary out of library tests. When working on BoundedKit itself, follow
+its versioned specification and parity workflow.

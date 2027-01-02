@@ -18,8 +18,8 @@ For generated values check the library's behavior, such as restoring an ID.
 Use only portable JSON values. Keep mocks and adapters in each language.
 
 Run `bun scripts/parity.ts` at the repository root. The checker discovers
-contracts and fixtures, checks the table against the data, runs both test
-suites and compares each execution report with the required IDs. Changing
-a case requires reviewing both the contract and its test data. Extend both
+contracts and fixtures, checks the table against the data, runs Bun, Swift
+and Go tests and compares each execution report with the required IDs. Changing
+a case requires reviewing both the contract and its test data. Extend all three
 native adapters before declaring parity. Keep previous versions available
 when introducing incompatible behavior.

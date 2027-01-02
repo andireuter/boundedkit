@@ -1,6 +1,6 @@
 # Architecture
 
-BoundedKit has independent Swift and TypeScript libraries. They share
+BoundedKit has independent Swift, TypeScript and Go libraries. They share
 [behavioral contracts](../spec/README.md) and fixtures. Each package can
 be used on its own. The [API guide](../docs/api.md) describes the public
 types and the differences between the languages.
@@ -20,14 +20,18 @@ value. Avoid empty markers and generic CRUD. Add a shared abstraction only
 when a bounded context can demonstrate the contract.
 
 Use the standard Swift.Result with BoundedKit factories and a discriminated
-union in TypeScript. Keep the payload type mandatory for successful queries.
-Use void for a successful command without output. Preserve typed errors.
+union in TypeScript. Go uses a generic result with private fields and typed
+accessors. Keep the payload type mandatory for successful queries. Use void
+or Go's Unit for a command without output. Preserve typed errors.
 
 Repository and domain service are context-specific roles. Define the actual
 operations locally. Keep tests domain-neutral. AggregateRoot is a distinct
 entity subtype so root-only contracts can exclude children at compile time.
+In Go, embed Root in the aggregate to satisfy the AggregateRoot interface.
+Use cases accept context.Context first. The caller owns goroutine lifetimes.
 
 Use Swift 6 with checked concurrency, native value types and Swift Testing.
-Use strict TypeScript with one ESM export and declarations. Keep both
-production dependency graphs empty. Keep examples isolated from tests.
+Use strict TypeScript with one ESM export and declarations. Use Go 1.26
+with one root package and standard library imports. Keep all production
+dependency graphs empty. Keep examples isolated from tests.
 Reusable test doubles belong outside library targets.

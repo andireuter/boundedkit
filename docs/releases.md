@@ -5,11 +5,16 @@ such as `1.0.0`. The same version appears in [bun/package.json](../bun/package.j
 and the [changelog](../CHANGELOG.md). The Swift tools version in
 [Package.swift](../Package.swift) describes the compiler requirement.
 
+The [Go module](../go.mod) uses the same repository root. Go module versions
+use a `v` prefix. The current workflow creates only bare tags, so pin a
+commit containing the module or use the [local checkout](../README.md#go-126).
+The workflow has no separate Go publication step.
+
 ## Contributing changes
 
 Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 for commits that land on `main`. When squash merging, check the resulting
-commit title. A change to either language can release both packages.
+commit title. Changes in any language can trigger a shared release.
 
 | Example commit | Effect after 1.0.0 |
 | --- | --- |
@@ -25,7 +30,7 @@ root as one package. Release Please maintains the
 
 ## Reviewing and releasing
 
-1. Pull requests run Bun, Swift, parity and package consumer checks.
+1. Pull requests run Bun, Swift, Go, parity and package consumer checks.
    The [Release Please workflow](../.github/workflows/release-please.yml)
    calls the same read-only checks on pushes to `main`. The release job
    skips superseded runs when a newer commit has reached `main`.
