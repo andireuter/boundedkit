@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.1](https://github.com/andireuter/boundedkit/compare/1.1.0...1.1.1) (2027-01-02)
+
+
+### Go
+
+* Move the implementation and tests to `go/` while keeping the public import `github.com/andireuter/boundedkit` unchanged.
+* Create a Go version tag alongside the SwiftPM tag at the same release commit ([#10](https://github.com/andireuter/boundedkit/pull/10)).
+
 ## [1.1.0](https://github.com/andireuter/boundedkit/compare/1.0.2...1.1.0) (2027-01-02)
 
 
