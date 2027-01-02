@@ -1,14 +1,14 @@
 # Releasing BoundedKit
 
-SwiftPM and Bun share one semantic version. The Git tag is a bare version
-such as `1.0.0`. The same version appears in [bun/package.json](../bun/package.json)
-and the [changelog](../CHANGELOG.md). The Swift tools version in
+SwiftPM, Bun and Go share one semantic version. Release Please uses a
+bare tag such as `1.1.0` for SwiftPM and the GitHub release. The same
+version appears in [bun/package.json](../bun/package.json) and the
+[changelog](../CHANGELOG.md). The Swift tools version in
 [Package.swift](../Package.swift) describes the compiler requirement.
 
-The [Go module](../go.mod) uses the same repository root. Go module versions
-use a `v` prefix. The current workflow creates only bare tags, so pin a
-commit containing the module or use the [local checkout](../README.md#go-126).
-The workflow has no separate Go publication step.
+Starting with 1.1.0, a second tag such as `v1.1.0` identifies the same
+commit for the [root Go module](../go.mod). Keep `include-v-in-tag` set
+to `false` in Release Please. Only the Go tag has the prefix.
 
 ## Contributing changes
 
@@ -43,21 +43,37 @@ root as one package. Release Please maintains the
 4. The merge triggers verification on `main` again. Once it passes, the
    workflow creates the SwiftPM tag and GitHub release at the release
    merge commit. The workflow never approves or merges a PR.
-5. A read-only job checks out the released commit and verifies the name,
+5. The [Go tag job](../scripts/create-go-tag.sh) verifies the released
+   commit, manifest, module path and remote SwiftPM tag, then pushes
+   the corresponding Go tag. There is only one GitHub release.
+6. In parallel, a read-only job checks out the released commit and verifies the name,
    source repository, public access, tag, manifest and package version.
    Bun builds and packs the library once. Two independent jobs publish
    the same archive as `@andireuter/boundedkit` with `--access public`.
-6. The workflow checks GitHub Packages visibility and compares npm's
+7. The workflow checks GitHub Packages visibility and compares npm's
    published integrity value with the archive. A fresh Bun project
    installs the exact version from npm without credentials and imports it.
 
-## Publishing to both registries
-
-The archive build runs only in `andireuter/boundedkit` when
+The Go tag job and archive build run only in `andireuter/boundedkit` when
 [`release_created`](https://github.com/googleapis/release-please-action#outputs)
 is true. Opening or updating a release PR skips publication. Keeping these
 jobs in one workflow avoids relying on a second run from a
 [token-created release](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
+
+## Verifying Go and SwiftPM
+
+Compare both tags with the released commit. For example, to check 1.1.0,
+run `git ls-remote --tags origin refs/tags/1.1.0 refs/tags/v1.1.0`.
+In a fresh Go module without a local replacement, follow the
+[Go installation instructions](../README.md#go-126) with the released
+version and run `go mod verify`. Check that SwiftPM resolves the bare
+version to the same revision in `Package.resolved`.
+
+Before a major release from v2 onward, update the Go module and import
+paths to include the major suffix (for example, `/v2`). The tag job
+checks the root module path before pushing.
+
+## Publishing to both registries
 
 ### npmjs.com
 
@@ -133,6 +149,10 @@ GitHub combines both capabilities in this [repository setting](https://docs.gith
   **Actions → Release Please → Run workflow** on `main`. This live run
   repeats verification and can create a release and publish the package.
   Keep the bot's release PR title, body and tracking labels intact.
+- **If Go tagging fails**, check both remote tags against the release
+  commit. Fix any access problem and re-run the failed job on the original
+  run. A matching tag is safe to retry. Never move or delete an existing
+  tag to resolve a conflict. Correct the problem in a new release.
 - **If one registry upload fails**, check that registry for the version.
   If missing, fix the failure and select **Re-run failed jobs** on the
   original run. This preserves the successful upload to the other registry.

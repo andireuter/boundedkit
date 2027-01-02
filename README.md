@@ -9,7 +9,7 @@ put invariants on aggregate roots and compose application operations from
 typed rules. Your application chooses its lifecycle, dependency injection,
 storage and transport.
 
-The Swift and TypeScript packages share one [release version](docs/releases.md).
+All three libraries share one [release version](docs/releases.md).
 See the [API guide](docs/api.md), [implementation status](.codex/implementation.md)
 and [feature matrix](.codex/parity.md).
 
@@ -64,9 +64,16 @@ async function. Both paths resolve to the same constructors.
 
 ### Go 1.26
 
-The [Go module](go.mod) uses only the standard library. To try this checkout,
-create a directory named `go-example` beside `boundedkit` and run these
-commands inside it. The local replacement belongs in the consumer project.
+The [Go module](go.mod) uses only the standard library. To install the
+first tagged Go release in an existing module, run
+
+```sh
+go get github.com/andireuter/boundedkit@v1.1.0
+```
+
+Use `@latest` for the latest release. To try a local checkout, create a
+directory named `go-example` beside `boundedkit` and run these commands
+inside it. The local replacement belongs in the consumer project.
 
 ```sh
 go mod init example.com/quickstart
@@ -74,8 +81,8 @@ go mod edit -replace=github.com/andireuter/boundedkit=../boundedkit
 go mod edit -require=github.com/andireuter/boundedkit@v0.0.0
 ```
 
-The existing SwiftPM release tags predate the Go module. See
-[releasing](docs/releases.md) for Go version selection.
+In both cases, import `bk "github.com/andireuter/boundedkit"`. The
+[root package](boundedkit.go) exposes the [implementation in `go/`](go/).
 
 ## Quick start
 
@@ -381,6 +388,7 @@ For Go, use `$boundedkit-go`.
 ## Development and parity
 
 Use Bun 1.5.0, Swift 6 and Go 1.26 or later. DocC validation uses Xcode.
+The release tag check uses Git and jq with a temporary local remote.
 The packed module consumer check also uses Node.js. From the repository root run
 
 ```sh
@@ -393,6 +401,7 @@ go mod tidy -diff
 go vet ./...
 go test -race ./...
 scripts/check-go-skill.sh
+scripts/check-go-tag.sh
 bun scripts/parity.ts
 scripts/check-consumers.sh
 scripts/run-examples.sh --build-only

@@ -6,7 +6,11 @@ to install from [npmjs.com](https://www.npmjs.com/package/@andireuter/boundedkit
 without authentication. Import TypeScript values and types from
 `@andireuter/boundedkit`. Each row links to the shared behavior and its
 required cases. The Go examples use the import alias
-`bk "github.com/andireuter/boundedkit"`.
+`bk "github.com/andireuter/boundedkit"`. The [root package](../boundedkit.go)
+exposes the types defined in [`go/`](../go/) through aliases. From a
+checkout, use `go doc .` for the public entry points and, for example,
+`go doc ./go EntityID.Integer` for method documentation. Reflection reports
+the defining package path for aliased types.
 
 ## Model identity and state
 

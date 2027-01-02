@@ -1,6 +1,5 @@
-// Package boundedkit provides identities, typed outcomes, validation and
-// mapping contracts for domain-driven applications. Concrete models own
-// their invariants, repository operations and domain services.
+// Package boundedkit implements the BoundedKit Go API. Applications should
+// import the public package at github.com/andireuter/boundedkit.
 package boundedkit
 
 import (

@@ -25,6 +25,8 @@ jobs:
       - run: go test -race ./...
       - name: Test the Go skill and copied example
         run: scripts/check-go-skill.sh
+      - name: Test release tags against a local Git remote
+        run: scripts/check-go-tag.sh
 
   parity:
     runs-on: macos-26

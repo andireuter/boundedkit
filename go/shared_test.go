@@ -43,7 +43,7 @@ func decodeCases[T any](data []byte) ([]T, error) {
 
 func sharedCases[T interface{ caseID() string }](t *testing.T, path string, check func(*testing.T, T)) {
 	t.Helper()
-	data, err := os.ReadFile("spec/" + path + ".yaml")
+	data, err := os.ReadFile("../spec/" + path + ".yaml")
 	if err != nil {
 		t.Fatal(err)
 	}
