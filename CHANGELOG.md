@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/andireuter/boundedkit/compare/1.0.2...1.1.0) (2027-01-02)
+
+
+### Features
+
+* **go:** implement BoundedKit and add the Go consumer skill ([#8](https://github.com/andireuter/boundedkit/issues/8)) ([1a02478](https://github.com/andireuter/boundedkit/commit/1a02478de454a690539226ce619cb98702c0303c))
+
 ## [1.0.2](https://github.com/andireuter/boundedkit/compare/1.0.1...1.0.2) (2027-01-01)
 
 
