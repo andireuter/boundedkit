@@ -1,0 +1,4 @@
+interface:
+  display_name: "BoundedKit for Go"
+  short_description: "Model aggregates and use cases with BoundedKit in Go"
+  default_prompt: "Use $boundedkit-go to implement a Go use case that validates input and preserves aggregate identity."

@@ -1,7 +1,6 @@
 # Implementation status
 
-Work on `codex/build-boundedkit` targets `main`. See the [API guide](../docs/api.md)
-and [verification matrix](parity.md).
+See the [API guide](../docs/api.md) and [verification matrix](parity.md).
 
 | Milestone | Status | Scope |
 | --- | --- | --- |
@@ -15,8 +14,82 @@ and [verification matrix](parity.md).
 | 08 Compatibility and release preparation | Complete locally | Independent package consumers, artifact audit and version 1.0.0 |
 | 09 Contract review | Complete locally | Result, use cases, validation and mapping including both TypeScript fixes |
 | 10 Developer experience | Complete locally | Installation, quick starts, API documentation and skills in consumer projects |
+| 11 Go implementation | Complete locally | Root Go module, shared adapters, consumer, CI checks and nine project skills |
+| 12 Go consumer skill | Complete locally | Go modeling guidance, runnable example and copy helper |
 
-## Verification baseline
+## Milestone 12 verification
+
+The [Go skill](../skills/boundedkit-go/SKILL.md) demo ran in place and
+from a copy on Go 1.27.3. A sibling copy also ran on Go 1.26.9. The demo
+rejected a play after closure and preserved both event IDs through storage.
+The copy helper refused existing files, directories and dangling symlinks.
+
+All four consumer skills passed metadata validation. In an isolated Codex
+home, Codex CLI 0.174.0 listed all four as enabled from each language's
+example project. The example runner built and ran all three templates and
+passed in build-only mode. Parity remained at 77 cases per language.
+
+### Go skill review
+
+Temporary checks in a copied module reproduced shared event storage after
+closure, reads before input validation and a write under a mismatched key.
+The corrected example passed those checks, malformed record and cancellation
+cases, race detection, vet and module checks on Go 1.26.9 and 1.27.3. The
+demo checks the first event across updates and compares every saved event
+after restoration. A fresh consumer created with the skill's setup commands
+passed the neutral Go suite.
+
+A detached skill refused to create a copy without a local module. Sibling
+and linked copies ran successfully, including a copy under an unrelated
+workspace with `GOWORK=off`. Both example runner modes passed and all three
+native suites reported the same 77 cases. The review changed no library API.
+
+### Permanent Go skill regressions
+
+The [template](../skills/boundedkit-go/assets/templates) now includes Go
+tests for validation before lookup, first failure, cancellation, repository
+errors, snapshot isolation, restoration and key mismatches. The
+[skill check](../scripts/check-go-skill.sh) tests setup and copying in
+temporary directories. The [CI workflow](../.github/workflows/parity.yml)
+runs the copied suite and the in-place suite in separate jobs.
+
+Local checks passed on Go 1.26.9 and 1.27.3. Reintroducing premature reads,
+shared event storage and a mismatched record lookup in a disposable copy
+failed the corresponding tests. Actionlint passed. The example uses its
+own module and contributes no cases to the 77 shared scenarios.
+
+## Milestone 11 verification
+
+Go 1.26.9 and 1.27.3 passed race tests, vet, module verification, a clean
+tidy diff and the [standalone consumer](../scripts/consumers/go/main.go)
+on macOS ARM64. Go 1.27.3 reported 100% statement coverage and passed a
+bounded string ID fuzz run. The module has no external dependencies.
+The README Go quick start printed `true`, `false`, `8` and `Negative capacity`.
+All nine [project Go skills](../.agents/skills) passed metadata validation
+and matched the [pinned source](../AGENTS.md#go-skills). Codex CLI 0.174.0
+listed all nine as enabled repository skills with an isolated Codex home.
+
+In a clean copy, Bun 1.5.0 passed 88 tests and Swift 6.4.4 passed 19 tests.
+Each of the three implementations reported the same 77 required cases. The checker
+rejected skipped, duplicate and empty Go reports. The package consumer
+script, standalone example builds and actionlint passed locally. Hosted
+checks and a release of the Go implementation remain unverified.
+
+### Go review
+
+A regression test reproduced lost rules when copied decorators appended
+into the same slice. Branches now keep independent registrations. Add
+rejects nil validators before mutation. Result tests cover nil error
+interfaces and nil data pointers. The Go adapter rejects trailing data
+and malformed UTF-8. In a temporary fixture run, skipping a case during
+cleanup emitted no completion report.
+
+Go 1.26.9 and 1.27.3 passed shuffled race tests with 100% statement
+coverage, vet and the Go consumer. The bounded UTF-8 fuzz check passed
+on 1.27.3. All three suites again reported each of the 77 cases once.
+The package consumer checks passed locally.
+
+## Swift and TypeScript baseline
 
 Bun 1.5.0 with TypeScript 6.0.3 passed frozen installation, lint,
 type checking, 88 tests, ESM build and declaration emit.

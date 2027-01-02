@@ -5,14 +5,16 @@ one release unit. Keep the root Release Please config, manifest, Bun
 package version, changelog and unprefixed SwiftPM tag aligned. Let the
 release PR update the manifest. Do not set a standing version override.
 
-A breaking change to either public API or shared contract requires a
+A breaking change to any public API or shared contract requires a
 major release. Additive behavior is minor and compatible fixes are patches.
 Preserve existing versioned specifications when introducing a breaking one.
 Use Conventional Commits for the final commit messages on main.
 
 Review the parity matrix, API documentation, supported platforms, MIT
 notices, dependency lists and changelog. Verify a clean checkout, the Bun
-archive, an external SwiftPM consumer and the installed skill templates.
+archive, the independent SwiftPM and Go consumers and the installed skill
+templates. Bare SwiftPM tags do not establish Go semantic versions. Use
+a commit containing go.mod for Go checks after release.
 The four read-only workflows run on PRs and are called by Release Please
 on main. The Bun job checks version consistency. Use Bun to reconcile
 the lockfile if dependencies changed.
